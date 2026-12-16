@@ -40,7 +40,7 @@
   }
  }
  function paint(){const current=latest-Math.round(offset/monthWidth);
-  const anchor=Math.max(115,Math.min(190,viewport.clientWidth*0.34));
+  const anchor=Math.max(142,Math.min(234,viewport.clientWidth*0.42));
   track.style.transform='translateX('+(viewport.clientWidth-anchor-(latest-earliest)*monthWidth+offset)+'px)';
   const year=String(Math.floor(current/12));
   yearTop.textContent=year.slice(0,2);yearBottom.textContent=year.slice(2);yearMonth.textContent=monthNames[current%12];
