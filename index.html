@@ -67,12 +67,12 @@
  function metrics(){monthWidth=Math.max(12,Math.min(24,viewport.clientWidth/26));track.style.width=(latest-earliest+1)*monthWidth+'px';track.style.height='100%';}
  function clamp(v){return Math.max(0,Math.min((latest-earliest)*monthWidth,v));}
  function build(){metrics();labels.clear();ticks.clear();track.replaceChildren();
-  const labelEvery=monthWidth<20?3:2;
+  const labelEvery=monthWidth<20?3:2;const visible=Math.ceil(Math.max(142,Math.min(234,viewport.clientWidth*0.42))/monthWidth)+2;
   for(let serial=earliest;serial<=latest;serial++){
    const x=(serial-earliest)*monthWidth,month=serial%12;
    const tick=document.createElement('span');
    tick.className='tick'+(month===0?' year':month%3===0?' quarter':'')+(serial===latest?' now':'');
-   tick.style.left=x+'px';tick.style.animationDelay=Math.max(0,(42-(latest-serial))*30)+'ms';
+   tick.style.left=x+'px';tick.style.animationDelay=Math.max(0,(visible-(latest-serial))*30)+'ms';
    if(events.has(serial))tick.classList.add('education');
    track.appendChild(tick);ticks.set(serial,tick);
    if(month%labelEvery===0){const label=document.createElement('span');label.className='tick-label';label.style.left=x+'px';label.textContent=monthNames[month];track.appendChild(label);labels.set(serial,label);}
