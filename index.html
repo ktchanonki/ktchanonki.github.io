@@ -25,7 +25,7 @@
  const names={'citation-validation':'Citation Validation Service','research-data-management':'Research Data Management','endnote-workshop':'EndNote Workshop','ai-library-guide':'AI Library Guide'};
  const monthNames=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
  let monthWidth=32,offset=0,drag=null,active=null,initialized=false,labels=new Map(),ticks=new Map(),anim=null;
- function metrics(){monthWidth=Math.max(18,Math.min(34,viewport.clientWidth/18));track.style.width=(latest-earliest+1)*monthWidth+'px';track.style.height='100%';}
+ function metrics(){monthWidth=Math.max(15,Math.min(28,viewport.clientWidth/22));track.style.width=(latest-earliest+1)*monthWidth+'px';track.style.height='100%';}
  function clamp(v){return Math.max(0,Math.min((latest-earliest)*monthWidth,v));}
  function build(){metrics();labels.clear();ticks.clear();track.replaceChildren();
   const labelEvery=monthWidth<26?2:1;
