@@ -110,7 +110,15 @@
   const factor=e.deltaMode===1?16:e.deltaMode===2?viewport.clientWidth:1;
   e.preventDefault();stopAnim();move(e.deltaX*factor);clearTimeout(viewport._wheelSnap);viewport._wheelSnap=setTimeout(snap,140);},{passive:false});
  viewport.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stopAnim();move(monthWidth);}if(e.key==='ArrowLeft'){e.preventDefault();stopAnim();move(-monthWidth);}});
- function init(){build();offset=0;paint();initialized=true;}
+ function init(){build();offset=0;paint();initialized=true;
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const amp=2.5*monthWidth,start=performance.now()+350,dur=1400;
+   const step=t=>{if(drag)return;const pr=(t-start)/dur;
+    if(pr<0){anim=requestAnimationFrame(step);return;}
+    if(pr>=1){offset=0;paint();anim=null;return;}
+    offset=amp*Math.sin(Math.PI*pr);paint();anim=requestAnimationFrame(step);};
+   anim=requestAnimationFrame(step);
+  }}
  window.addEventListener('resize',()=>{if(initialized){const n=offset/monthWidth;build();offset=clamp(n*monthWidth);paint();}});
  function route(focus){const hash=location.hash.slice(1),target=document.getElementById(hash),project=target?.classList.contains('project')?target:null;const id=project?project.closest('[data-page]').id:['cv','research','teaching','projects'].includes(hash)?hash:'home';document.body.classList.toggle('cover',id==='home');pages.forEach(p=>{p.hidden=p.id!==id;if(p.id===id){p.classList.remove('page-enter');void p.offsetWidth;p.classList.add('page-enter');}});nav.forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=(project?project.querySelector('h2').textContent:id==='home'?'Library Portfolio':id==='cv'?'CV / Timeline':id==='research'?'Research Support':id==='teaching'?'Teaching':'Side Projects')+' | Katy Chan';if(id==='cv'&&!initialized)init();if(project){project.scrollIntoView({block:'nearest'});if(focus)project.focus({preventScroll:true});}else if(focus)window.scrollTo(0,0);}
  const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');reveal.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.project').forEach(el=>reveal.observe(el));
