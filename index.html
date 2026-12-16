@@ -7,6 +7,43 @@
 @media(max-width:650px){.shell{width:calc(100% - 32px)}.top .shell{padding:12px 0;display:block}.nav{margin-top:10px;gap:10px 15px;font-size:10px}.hero{display:block;padding:36px 0}.hero h1{font-size:clamp(2.6rem,12vw,4.6rem)}.desktop{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;min-height:0;margin-top:40px}.folder{position:relative;inset:auto;width:100%;max-width:none;transform:none}.folder-icon{height:55px}.portrait{position:relative;inset:auto;grid-column:1/-1;order:5;transform:none;height:52px;padding:0}.photo{font-size:10px}.inner{padding:25px 0}.inner h1{font-size:2.8rem}.project-grid{grid-template-columns:1fr}.project{min-height:0}.cv-layout{grid-template-columns:1fr;min-height:0}.ruler-viewport{height:290px}.tick{height:86px;width:3px}.tick.quarter{height:86px}.tick.year{height:143px;width:4px}.year-fixed{font-size:3.6rem;padding-left:10px}.cv-details{padding:10px 0 45px;min-height:0}.cv-details h2{font-size:2.15rem;margin:10px 0}.cv-links{margin-top:22px}.cv-links a{font-size:1.12rem}}
 @media(max-width:650px) and (max-height:650px){.cover .nav{display:none}.hero{padding:16px 0}.hero h1{margin:14px 0}.desktop{margin-top:22px;gap:14px}.folder-icon{height:44px}.portrait{height:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Professional motion system: subtle, consistent, ease-out */
+@keyframes pageEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+[data-page].page-enter{animation:pageEnter .38s cubic-bezier(.22,.61,.36,1)}
+.hero .eyebrow{animation:riseIn .5s cubic-bezier(.22,.61,.36,1) both}
+.hero h1{animation:riseIn .55s cubic-bezier(.22,.61,.36,1) .07s both}
+.hero .lede{animation:riseIn .55s cubic-bezier(.22,.61,.36,1) .14s both}
+.hero .desktop{animation:riseIn .6s cubic-bezier(.22,.61,.36,1) .2s both}
+.nav a{position:relative;padding-bottom:3px}
+.nav a:after{content:'';position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+.nav a:hover:after,.nav a[aria-current=page]:after{transform:scaleX(1)}
+.nav a:hover,.nav a[aria-current=page]{text-decoration:none}
+.folder{transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+.folder-icon{transition:box-shadow .28s ease}
+.folder:hover .folder-icon{box-shadow:0 10px 22px rgba(37,39,34,.16)}
+.folder-icon span:last-child{transition:transform .28s cubic-bezier(.22,.61,.36,1)}
+.folder:hover .folder-icon span:last-child{transform:translate(3px,-3px)}
+.f1:hover{transform:rotate(-5deg) translateY(-3px)}
+.f2:hover{transform:rotate(5deg) translateY(-3px)}
+.f3:hover{transform:rotate(-4deg) translateY(-3px)}
+.f4:hover{transform:rotate(4deg) translateY(-3px)}
+.back{display:inline-block;text-decoration:none;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.back:hover{transform:translateX(-3px)}
+.project{transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease,opacity .45s ease}
+.project:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,39,34,.13)}
+.js .project{opacity:0;transform:translateY(12px)}
+.js .project.inview{opacity:1;transform:none}
+.js .project.inview:hover{transform:translateY(-2px)}
+.project details[open] p{animation:cvSwap .32s ease}
+.cv-links a:after{transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.cv-links a:hover:after{transform:translate(3px,-3px)}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .js .project{opacity:1;transform:none}
+}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="shell"><a href="#home" class="brand"><b>KC</b>KATY CHAN</a><nav class="nav" aria-label="Portfolio sections"><a href="#cv">CV / Timeline</a><a href="#research">Research Support</a><a href="#teaching">Teaching</a><a href="#projects">Side Projects</a></nav></div></header><main id="main" class="shell" tabindex="-1">
 <div id="home" data-page><section class="hero"><div><p class="eyebrow">Academic Libraries</p><h1 class="serif"><span>Library</span><span>Portfolio</span></h1><p class="lede">Research support, teaching, and digital projects for academic libraries.</p></div><div class="desktop"><div class="portrait"><div class="photo">PORTRAIT PLACEHOLDER</div></div><a class="folder f1" href="#cv"><span class="folder-icon"><span>01</span><span>↗</span></span><span class="folder-label">CV / Timeline</span></a><a class="folder f2" href="#research"><span class="folder-icon"><span>02</span><span>↗</span></span><span class="folder-label">Research Support</span></a><a class="folder f3" href="#teaching"><span class="folder-icon"><span>03</span><span>↗</span></span><span class="folder-label">Teaching</span></a><a class="folder f4" href="#projects"><span class="folder-icon"><span>04</span><span>↗</span></span><span class="folder-label">Side Projects</span></a></div></section></div>
 <section id="cv" class="cv-page" data-page aria-label="Interactive CV timeline"><div class="cv-layout"><div class="ruler-viewport" tabindex="0" role="group" aria-label="Drag right or roll the mouse wheel to explore the timeline from 2026 back to 2015"><div class="ruler-track" id="ruler-track"></div><div class="year-fixed" id="year-fixed" aria-hidden="true"><span id="year-top">20</span><span id="year-bottom">26</span><span class="year-month" id="year-month">DEC</span></div></div><div class="cv-details" id="cv-details" aria-live="polite"><p class="date" id="cv-date">JULY 2026</p><h2 id="cv-role">Library Assistant I</h2><p class="institution" id="cv-place">The Hong Kong Polytechnic University</p><p class="note" id="cv-note" hidden></p><div class="cv-links" id="cv-links"></div><p class="cv-edu" id="cv-edu" hidden></p></div></div><p class="cv-instructions">Drag the ticks right to explore earlier years. Education milestones are marked with a dot.</p></section>
@@ -15,6 +52,7 @@
 <section id="projects" class="inner" data-page style="--tint:#e9e3ed"><a href="#home" class="back">← Back to portfolio</a><h1 class="serif">Side Projects</h1><ol class="project-grid"><li class="project" id="quiz-web-app" tabindex="-1"><span class="micro">01</span><h2>Quiz Web App</h2><p>A mobile-friendly quiz app with a question bank, tag filters, and CSV import.</p><details><summary>Design focus</summary><p>Make questions easier to read on a phone and keep the quiz and question-bank tools easy to find.</p></details></li></ol></section></main>
 <script>
 (()=>{
+ document.documentElement.classList.add('js');
  const pages=[...document.querySelectorAll('[data-page]')],nav=[...document.querySelectorAll('.nav a')];
  const track=document.getElementById('ruler-track'),viewport=document.querySelector('.ruler-viewport');
  const date=document.getElementById('cv-date'),role=document.getElementById('cv-role'),place=document.getElementById('cv-place'),note=document.getElementById('cv-note'),links=document.getElementById('cv-links'),edu=document.getElementById('cv-edu');
@@ -73,7 +111,8 @@
  viewport.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();stopAnim();move(monthWidth);}if(e.key==='ArrowLeft'){e.preventDefault();stopAnim();move(-monthWidth);}});
  function init(){build();offset=0;paint();initialized=true;}
  window.addEventListener('resize',()=>{if(initialized){const n=offset/monthWidth;build();offset=clamp(n*monthWidth);paint();}});
- function route(focus){const hash=location.hash.slice(1),target=document.getElementById(hash),project=target?.classList.contains('project')?target:null;const id=project?project.closest('[data-page]').id:['cv','research','teaching','projects'].includes(hash)?hash:'home';document.body.classList.toggle('cover',id==='home');pages.forEach(p=>p.hidden=p.id!==id);nav.forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=(project?project.querySelector('h2').textContent:id==='home'?'Library Portfolio':id==='cv'?'CV / Timeline':id==='research'?'Research Support':id==='teaching'?'Teaching':'Side Projects')+' | Katy Chan';if(id==='cv'&&!initialized)init();if(project){project.scrollIntoView({block:'nearest'});if(focus)project.focus({preventScroll:true});}else if(focus)window.scrollTo(0,0);}
+ function route(focus){const hash=location.hash.slice(1),target=document.getElementById(hash),project=target?.classList.contains('project')?target:null;const id=project?project.closest('[data-page]').id:['cv','research','teaching','projects'].includes(hash)?hash:'home';document.body.classList.toggle('cover',id==='home');pages.forEach(p=>{p.hidden=p.id!==id;if(p.id===id){p.classList.remove('page-enter');void p.offsetWidth;p.classList.add('page-enter');}});nav.forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=(project?project.querySelector('h2').textContent:id==='home'?'Library Portfolio':id==='cv'?'CV / Timeline':id==='research'?'Research Support':id==='teaching'?'Teaching':'Side Projects')+' | Katy Chan';if(id==='cv'&&!initialized)init();if(project){project.scrollIntoView({block:'nearest'});if(focus)project.focus({preventScroll:true});}else if(focus)window.scrollTo(0,0);}
+ const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');reveal.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.project').forEach(el=>reveal.observe(el));
  window.addEventListener('hashchange',()=>route(true));document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();document.getElementById('main').focus();});route(false);
 })();
 </script></body></html>
