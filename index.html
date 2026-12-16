@@ -67,7 +67,7 @@
  function metrics(){monthWidth=Math.max(12,Math.min(24,viewport.clientWidth/26));track.style.width=(latest-earliest+1)*monthWidth+'px';track.style.height='100%';}
  function clamp(v){return Math.max(0,Math.min((latest-earliest)*monthWidth,v));}
  function build(){metrics();labels.clear();ticks.clear();track.replaceChildren();
-  const labelEvery=monthWidth<20?3:2;const visible=Math.ceil(Math.max(142,Math.min(234,viewport.clientWidth*0.42))/monthWidth)+2;
+  const labelEvery=monthWidth<20?3:2;const visible=Math.ceil((viewport.clientWidth<700?Math.max(88,viewport.clientWidth*0.26):Math.max(142,Math.min(234,viewport.clientWidth*0.42)))/monthWidth)+2;
   for(let serial=earliest;serial<=latest;serial++){
    const x=(serial-earliest)*monthWidth,month=serial%12;
    const tick=document.createElement('span');
@@ -79,7 +79,7 @@
   }
  }
  function paint(){const current=latest-Math.round(offset/monthWidth);
-  const anchor=Math.max(142,Math.min(234,viewport.clientWidth*0.42));
+  const anchor=viewport.clientWidth<700?Math.max(88,viewport.clientWidth*0.26):Math.max(142,Math.min(234,viewport.clientWidth*0.42));
   track.style.transform='translateX('+(viewport.clientWidth-anchor-(latest-earliest)*monthWidth+offset)+'px)';
   const year=String(Math.floor(current/12));
   yearTop.textContent=year.slice(0,2);yearBottom.textContent=year.slice(2);yearMonth.textContent=monthNames[current%12];
